@@ -19,9 +19,14 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+La ruta principal abre la vista administrativa. Para revisar la maqueta usa las rutas de cada perfil:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Doctor](http://localhost:3000/doctor)
+- [Administración](http://localhost:3000/administracion)
+
+Las pantallas usan datos ficticios y enlaces de demostración. Los formularios no guardan datos y los controles de búsqueda, impresión y exportación son visuales.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Inter](https://rsms.me/inter/).
 
 ## Estructura del proyecto
 
@@ -78,6 +83,36 @@ To learn more about Next.js, take a look at the following resources:
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Despliegue en Dokploy desde Git
+
+Crea una **Application** y selecciona **Git** como proveedor. Usa la URL de
+clonado HTTPS si el repositorio es público. Si es privado, configura una clave
+SSH de despliegue en Dokploy y usa la URL SSH del repositorio. La rama elegida
+debe estar publicada en Git y contener el `Dockerfile` y el `.dockerignore`.
+[Guía del proveedor Git](https://docs.dokploy.com/docs/core/providers#git).
+
+| Campo en Dokploy | Valor |
+| --- | --- |
+| Branch | `Creacion-de-frontend` si publicas esta rama |
+| Build Path | `/` |
+| Build Type | `Dockerfile` |
+| Dockerfile Path | `Dockerfile` |
+| Docker Context Path | `.` |
+| Docker Build Stage | Dejar vacío para usar la última etapa |
+| Domains → Container Port | `3000` |
+
+Guarda la configuración y pulsa **Deploy**. En **Domains**, vincula el dominio
+al puerto interno `3000`. La maqueta actual arranca sin variables de entorno
+adicionales. [Tipo de compilación](https://docs.dokploy.com/docs/core/applications/build-type#dockerfile)
+· [Configuración de dominios](https://docs.dokploy.com/docs/core/domains).
+
+Puedes probar la misma imagen en local con Docker.
+
+```sh
+docker build -t clinimind-frontend .
+docker run --rm -p 127.0.0.1:3000:3000 clinimind-frontend
+```
 
 ## Deploy on Vercel
 
