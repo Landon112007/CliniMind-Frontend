@@ -1,6 +1,6 @@
 import type { ApiError, ApiResponse } from "@/types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
 export class HttpError extends Error {
   constructor(
@@ -20,10 +20,14 @@ async function request<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<ApiResponse<T>> {
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("clinimind_token") : null;
+
   const response = await fetch(`${BASE_URL}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init.headers,
     },
   });

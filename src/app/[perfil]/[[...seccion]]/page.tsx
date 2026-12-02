@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AuthGuard } from "@/components/AuthGuard";
 import { Navbar } from "@/components/Navbar";
 import { DigitizationPage, ReferralPage, StaffPage } from "@/components/clinical/administration";
 import { CreateHistoryPage, HistoryPage } from "@/components/clinical/history";
@@ -88,11 +89,11 @@ export default async function ClinicalPage({ params }: PageProps<"/[perfil]/[[..
   if (!profile || !profilePages(profile).includes(path)) notFound();
 
   return (
-    <>
+    <AuthGuard profile={profile}>
       <Navbar profile={profile} currentSection={seccion[0] ?? ""} />
       <main className="mx-auto w-full max-w-[1120px] px-4 pt-8 pb-12 sm:px-8 lg:pt-[42px] lg:pr-7 lg:pl-[76px]">
         {renderScreen(profile, path, seccion)}
       </main>
-    </>
+    </AuthGuard>
   );
 }

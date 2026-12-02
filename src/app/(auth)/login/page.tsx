@@ -1,75 +1,40 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { HospitalBrand } from "@/components/Navbar";
+import { LoginForm } from "@/components/auth/LoginForm";
 
 export const metadata: Metadata = {
   title: "Iniciar sesión | CliniMind",
-  description: "Accede a tu cuenta de CliniMind.",
+  description: "Acceso al sistema de historias clínicas digitales.",
 };
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-16 sm:px-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-        Iniciar sesión
-      </h1>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Ingresa tus credenciales para acceder a tu panel.
-      </p>
-
-      <form className="mt-8 flex flex-col gap-5">
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="email"
-            className="text-sm font-medium text-zinc-900 dark:text-zinc-50"
-          >
-            Correo electrónico
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            placeholder="nombre@correo.com"
-            className="h-11 rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-zinc-300"
-          />
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="bg-hospital text-white">
+        <div className="mx-auto flex min-h-9 max-w-[1120px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:px-8 lg:px-[42px]">
+          <p className="text-xs sm:text-[13px]">Sistema de historias clínicas digitales</p>
+          <p className="text-[11px] text-[#e4eff0]">Acceso solo para personal autorizado</p>
         </div>
+      </header>
 
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="password"
-            className="text-sm font-medium text-zinc-900 dark:text-zinc-50"
-          >
-            Contraseña
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            placeholder="••••••••"
-            className="h-11 rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:focus:border-zinc-300"
-          />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-12 sm:px-6">
+        <div className="rounded-[14px] border border-line bg-white p-6 sm:p-8">
+          <HospitalBrand href="/login" />
+
+          <h1 className="mt-6 text-2xl font-bold tracking-tight text-foreground">
+            Iniciar sesión
+          </h1>
+          <p className="mt-1.5 text-sm text-muted">
+            Ingresa tus credenciales asignadas para acceder al sistema.
+          </p>
+
+          <LoginForm />
+
+          <p className="mt-6 border-t border-line pt-4 text-xs text-muted">
+            Acceso exclusivo para personal autorizado. Las cuentas son habilitadas desde la base de datos del sistema.
+          </p>
         </div>
-
-        <button
-          type="submit"
-          className="h-11 rounded-lg bg-foreground text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          Entrar
-        </button>
-      </form>
-
-      <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
-        ¿No tienes cuenta?{" "}
-        <Link
-          href="/register"
-          className="font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-50"
-        >
-          Regístrate
-        </Link>
-      </p>
-    </main>
+      </main>
+    </div>
   );
 }
