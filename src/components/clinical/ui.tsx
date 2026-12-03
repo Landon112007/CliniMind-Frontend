@@ -61,24 +61,28 @@ export function Note({ children, className = "" }: { children: ReactNode; classN
   return <p className={"text-xs leading-5 text-muted " + className}>{children}</p>;
 }
 
-export function Field({ label, options, multiline, ...props }: {
+export function Field({ label, options, multiline, error, ...props }: {
   label: string;
   options?: readonly string[];
   multiline?: boolean;
-} & Pick<ComponentPropsWithoutRef<"input">, "type" | "placeholder" | "defaultValue" | "inputMode" | "maxLength">) {
+  error?: string;
+  [key: string]: any;
+}) {
+  const errorStyle = error ? " border-red-500" : "";
   return (
     <label className="block text-[13px] leading-5 font-bold">
       <span className="mb-1 block">{label}</span>
       {options ? (
-        <select defaultValue="" className={fieldStyle + " h-11 font-normal"}>
-          <option value="" disabled>{props.placeholder ?? "Seleccionar"}</option>
+        <select className={fieldStyle + " h-11 font-normal" + errorStyle} {...props}>
+          <option value="" disabled hidden>Seleccionar</option>
           {options.map((option) => <option key={option}>{option}</option>)}
         </select>
       ) : multiline ? (
-        <textarea rows={2} className={fieldStyle + " min-h-16 resize-y font-normal"} placeholder={props.placeholder} defaultValue={props.defaultValue} />
+        <textarea rows={2} className={fieldStyle + " min-h-16 resize-y font-normal" + errorStyle} {...props} />
       ) : (
-        <input className={fieldStyle + " h-11 font-normal"} {...props} />
+        <input className={fieldStyle + " h-11 font-normal" + errorStyle} {...props} />
       )}
+      {error && <span className="mt-1 block text-xs font-normal text-red-600">{error}</span>}
     </label>
   );
 }
