@@ -1,3 +1,4 @@
+import { SessionLink } from "@/components/clinical/session-link";
 import Link from "next/link";
 import { clinicalHref, navigation, type ClinicalProfile } from "@/lib/clinical-navigation";
 
@@ -41,6 +42,7 @@ export function Navbar({ profile, currentSection }: { profile: ClinicalProfile; 
                   </Link>
                 </li>
               ))}
+              <li><SessionLink profile={profile} /></li>
             </ul>
           </nav>
         </div>

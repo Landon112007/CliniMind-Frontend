@@ -16,11 +16,12 @@ export class HttpError extends Error {
  * Cliente HTTP base. Centraliza la URL, los encabezados y el manejo de errores
  * para que los servicios no repitan esta lógica.
  */
-async function request<T>(
+export async function request<T>(
   path: string,
   init: RequestInit = {},
+  baseUrl = BASE_URL,
 ): Promise<ApiResponse<T>> {
-  const response = await fetch(`${BASE_URL}${path}`, {
+  const response = await fetch(`${baseUrl}${path}`, {
     ...init,
     headers: {
       "Content-Type": "application/json",

@@ -19,6 +19,13 @@ export function ActionLink({ children, href, variant = "primary" }: ActionProps 
   return <Link href={href} className={actionBase + " " + actionVariants[variant] + " " + actionHover[variant]}>{children}</Link>;
 }
 
+export function ActionButton({ variant = "primary", className = "", ...props }: ActionProps & ComponentPropsWithoutRef<"button">) {
+  return (
+    <button {...props} className={actionBase + " " + actionVariants[variant] + " " + actionHover[variant] +
+      " disabled:cursor-not-allowed disabled:opacity-50 " + className} />
+  );
+}
+
 export function DemoAction({ children, variant = "primary" }: ActionProps) {
   return <button type="button" disabled className={actionBase + " " + actionVariants[variant]}>{children}</button>;
 }

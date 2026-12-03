@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { DigitizationPage, ReferralPage, StaffPage } from "@/components/clinical/administration";
-import { CreateHistoryPage, HistoryPage } from "@/components/clinical/history";
+import { CreateHistoryPage } from "@/components/clinical/create-history";
+import { HistoryPage } from "@/components/clinical/history";
 import { ClinicalHome } from "@/components/clinical/home";
 import { ConfirmationPage, PatientsPage, RegisterPatientPage } from "@/components/clinical/patients";
 import { AddVisitPage, ReviewVisitPage } from "@/components/clinical/visits";
@@ -10,19 +11,19 @@ import { navigation, profiles, type ClinicalProfile } from "@/lib/clinical-navig
 
 export const instant = false;
 
+const historyCreationPages = ["historia-clinica/nueva", "historia-clinica/nueva/ejemplo"];
+
 const administrationPages = [
   "pacientes/registrar",
   "pacientes/confirmacion",
   "historia-clinica/confirmacion",
-  "historia-clinica/nueva",
-  "historia-clinica/nueva/ejemplo",
   "historia-clinica/" + newPatientExample.id,
 ];
 
 const visitPages = ["atencion", "atencion/revisar", "atencion/confirmacion"];
 
 function profilePages(profile: ClinicalProfile) {
-  const mainPaths = navigation[profile].map(({ path }) => path);
+  const mainPaths = [...navigation[profile].map(({ path }) => path), ...historyCreationPages];
   const histories = patients.map(({ id }) => "historia-clinica/" + id);
 
   return profile === "doctor"
@@ -50,9 +51,10 @@ function renderScreen(profile: ClinicalProfile, path: string, segments: string[]
     case "pacientes/confirmacion":
     case "historia-clinica/confirmacion":
       return <ConfirmationPage profile={profile} />;
+    case "historia-clinica":
     case "historia-clinica/nueva":
     case "historia-clinica/nueva/ejemplo":
-      return <CreateHistoryPage filled={path.endsWith("/ejemplo")} />;
+      return <CreateHistoryPage key={path} profile={profile} />;
     case "digitalizacion":
       return <DigitizationPage />;
     case "personal-de-salud":

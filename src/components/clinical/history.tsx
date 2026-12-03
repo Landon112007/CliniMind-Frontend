@@ -1,6 +1,6 @@
-import { examplePatient, type Patient } from "@/lib/clinical-demo";
+import type { Patient } from "@/lib/clinical-demo";
 import { clinicalHref, type ClinicalProfile } from "@/lib/clinical-navigation";
-import { ActionLink, actionRow, DemoAction, Field, fieldStack, formWidth, Note, PageIntro, Panel, PanelTitle, twoColumns } from "./ui";
+import { ActionLink, actionRow, DemoAction, Note, PageIntro, Panel, PanelTitle } from "./ui";
 
 export function HistoryPage({ patient, profile }: { patient: Patient; profile: ClinicalProfile }) {
   const isDoctor = profile === "doctor";
@@ -12,7 +12,9 @@ export function HistoryPage({ patient, profile }: { patient: Patient; profile: C
         title={patient.name}
         description={patient.age + " años · " + patient.sex + " · DNI [00000000]"}
         actions={isDoctor ? (
-          <ActionLink href={clinicalHref(profile, "historia-clinica/" + patient.id + "/atencion")}>Agregar atención</ActionLink>
+          <>
+            <ActionLink href={clinicalHref(profile, "historia-clinica/nueva")}>Registrar atención</ActionLink>
+          </>
         ) : (
           <>
             <DemoAction variant="secondary">Imprimir</DemoAction>
@@ -73,40 +75,6 @@ export function HistoryPage({ patient, profile }: { patient: Patient; profile: C
           <ActionLink href={clinicalHref(profile, "derivacion/" + patient.id)} variant="secondary">Ir a derivación</ActionLink>
         </div>
       )}
-    </>
-  );
-}
-
-export function CreateHistoryPage({ filled }: { filled: boolean }) {
-  return (
-    <>
-      <PageIntro label="Nueva historia" title="Crear historia clínica" description="Registra información médica de un paciente existente." />
-      <div className={formWidth}>
-        <div className={twoColumns}>
-          <Panel className={fieldStack}>
-            <Field label="Paciente registrado" placeholder="Buscar paciente por DNI" defaultValue={filled ? examplePatient.name + " · Historia " + examplePatient.id : undefined} />
-            <Field label="Fecha de atención" placeholder="DD / MM / AAAA" defaultValue={filled ? "18/11/2026" : undefined} />
-            <Field label="Servicio" placeholder="Ej. Medicina Interna" defaultValue={filled ? "Medicina Interna" : undefined} />
-            <Field label="Motivo de atención" placeholder="Descripción breve" defaultValue={filled ? "Consulta de control" : undefined} />
-          </Panel>
-          <Panel className={fieldStack}>
-            <Field label="Enfermedades registradas" placeholder="Ej. [ENFERMEDAD]" defaultValue={filled ? examplePatient.conditions : undefined} />
-            <Field label="Alergias" placeholder="Ej. [ALERGIA]" defaultValue={filled ? examplePatient.allergies : undefined} />
-            <Field label="Antecedentes médicos" placeholder="Ej. [ANTECEDENTE]" defaultValue={filled ? "Apendicectomía (2005)" : undefined} />
-            <Field label="Observaciones de la atención" placeholder="Datos registrados por personal médico" defaultValue={filled ? "Observaciones registradas por el doctor" : undefined} />
-          </Panel>
-        </div>
-        <div className={"mt-[22px] " + actionRow}>
-          <ActionLink href="/administracion/historia-clinica/confirmacion">Guardar historia</ActionLink>
-          <ActionLink href="/administracion/historia-clinica" variant="secondary">Cancelar</ActionLink>
-        </div>
-        <Note className="mt-5 mb-2">Puedes ver un ejemplo con los campos completados.</Note>
-        {filled ? (
-          <ActionLink href="/administracion/historia-clinica/nueva" variant="secondary">Volver al formulario vacío</ActionLink>
-        ) : (
-          <ActionLink href="/administracion/historia-clinica/nueva/ejemplo">Completar datos de ejemplo</ActionLink>
-        )}
-      </div>
     </>
   );
 }
