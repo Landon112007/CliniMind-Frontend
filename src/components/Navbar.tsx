@@ -1,5 +1,5 @@
-import { SessionLink } from "@/components/clinical/session-link";
 import Link from "next/link";
+import { UserSessionBar } from "@/components/auth/UserSessionBar";
 import { clinicalHref, navigation, type ClinicalProfile } from "@/lib/clinical-navigation";
 
 export function HospitalBrand({ href }: { href: string }) {
@@ -23,7 +23,7 @@ export function Navbar({ profile, currentSection }: { profile: ClinicalProfile; 
       <div className="bg-hospital text-white">
         <div className="mx-auto flex min-h-9 max-w-[1120px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:px-8 lg:px-[42px]">
           <p className="text-xs sm:text-[13px]">Sistema de historias clínicas digitales</p>
-          <p className="text-[11px] text-[#e4eff0]">Acceso solo para personal autorizado</p>
+          <UserSessionBar />
         </div>
       </div>
       <div className="bg-white">
@@ -42,7 +42,6 @@ export function Navbar({ profile, currentSection }: { profile: ClinicalProfile; 
                   </Link>
                 </li>
               ))}
-              <li><SessionLink profile={profile} /></li>
             </ul>
           </nav>
         </div>

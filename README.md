@@ -24,7 +24,7 @@ La ruta principal abre la vista administrativa. Para revisar la maqueta usa las 
 - [Doctor](http://localhost:3000/doctor)
 - [Administración](http://localhost:3000/administracion)
 
-Accede desde **Iniciar sesión** con el usuario del personal de PostgreSQL. En **Historia clínica** busca al paciente por DNI o número de HC, consulta sus atenciones y registra una nueva. El backend busca al paciente en PostgreSQL y guarda la atención en MongoDB. El frontend utiliza `CLINIMIND_BACKEND_URL` en tiempo de ejecución (por defecto `http://127.0.0.1:3001`). Para una prueba local con datos ficticios, configura el mismo `HISTORIAS_DEMO_TOKEN` en ambos procesos y ejecuta el frontend con `npm run dev -- --hostname 127.0.0.1`. Las demás pantallas de la maqueta usan datos ficticios.
+Accede desde **Iniciar sesión** con el usuario del personal de PostgreSQL. En **Historia clínica** busca al paciente por DNI o número de HC, consulta sus atenciones y registra una nueva. El backend busca al paciente en PostgreSQL y guarda la atención en MongoDB. El frontend utiliza `CLINIMIND_BACKEND_URL` en tiempo de ejecución (por defecto `http://127.0.0.1:3001`). Para una prueba local, ingresa con una cuenta de personal habilitada para datos de prueba. Las demás pantallas de la maqueta usan datos ficticios.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Inter](https://rsms.me/inter/).
 

@@ -1,6 +1,6 @@
 import type { ApiError, ApiResponse } from "@/types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/api";
 
 export class HttpError extends Error {
   constructor(
@@ -12,30 +12,18 @@ export class HttpError extends Error {
   }
 }
 
-/**
- * Cliente HTTP base. Centraliza la URL, los encabezados y el manejo de errores
- * para que los servicios no repitan esta lógica.
- */
 export async function request<T>(
   path: string,
   init: RequestInit = {},
   baseUrl = BASE_URL,
 ): Promise<ApiResponse<T>> {
-  const response = await fetch(`${baseUrl}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...init.headers,
-    },
-  });
+  const headers = new Headers(init.headers);
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  const response = await fetch(`${baseUrl}${path}`, { ...init, headers });
 
   if (!response.ok) {
     const error = (await response.json().catch(() => null)) as ApiError | null;
-
-    throw new HttpError(
-      error?.message ?? "Ocurrió un error inesperado",
-      response.status,
-    );
+    throw new HttpError(error?.message ?? "Ocurrió un error inesperado", response.status);
   }
 
   return (await response.json()) as ApiResponse<T>;
