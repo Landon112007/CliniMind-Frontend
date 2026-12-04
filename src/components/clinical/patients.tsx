@@ -104,6 +104,8 @@ export function RegisterPatientPage() {
 
     const body: any = {
       dni: data.dni,
+      nombre: data.nombres,    // <- AGREGA ESTA
+      apellido: data.apellidos, // <- AGREGA ESTA
       nombres: data.nombres,
       apellidos: data.apellidos,
       fecha_nacimiento: `${yyyy}-${mm}-${dd}`,
