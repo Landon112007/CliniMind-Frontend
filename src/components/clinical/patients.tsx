@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { examplePatient, newPatientExample, type Patient } from "@/lib/clinical-demo";
@@ -9,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { pacienteSchema, type PacienteForm } from "@/validation/pacientesSchema";
+import { request } from "@/services/api";
 
 type PacienteReal = {
   id_paciente: number;
@@ -27,12 +27,8 @@ export function PatientsPage({ profile }: { profile: ClinicalProfile }) {
   async function cargar() {
     setCargando(true);
     try {
-      const res = await fetch("http://localhost:3001/api/v1/pacientes", {
-        headers: { Authorization: "Bearer dev-1-ADMIN" },
-      });
-      const json = await res.json();
-      const raw = json?.data ?? json;
-      const lista = Array.isArray(raw) ? raw : raw?.items ?? raw?.pacientes ?? [];
+      const { data } = await request<PacienteReal[]>("/pacientes", {}, "/api");
+      const lista = Array.isArray(data) ? data : (data as any)?.items ?? (data as any)?.pacientes ?? [];
       setPacientes(Array.isArray(lista) ? lista : [lista]);
     } catch (e) {
       console.error(e);
@@ -121,23 +117,20 @@ export function RegisterPatientPage() {
     console.log("DATA DEL FORM:", data);
     console.log("BODY QUE MANDO:", body);
 
-    const res = await fetch("http://localhost:3001/api/v1/pacientes", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer dev-1-ADMIN" },
-      body: JSON.stringify(body),
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
+    try {
+      const creado = await request<any>("/pacientes", {
+        method: "POST",
+        body: JSON.stringify(body),
+      }, "/api");
+      const pacienteReal = creado.data ?? creado;
+      sessionStorage.setItem("pacienteConfirmacion", JSON.stringify(pacienteReal));
+      setPacienteCreado(pacienteReal);
+      return;
+    } catch (err: any) {
       console.log("ERROR API:", err);
-      alert("Error: " + JSON.stringify(err));
+      alert("Error: " + err.message);
       return;
     }
-
-    const creado = await res.json();
-    const pacienteReal = creado.data ?? creado;
-    sessionStorage.setItem("pacienteConfirmacion", JSON.stringify(pacienteReal));
-    setPacienteCreado(pacienteReal);
   }
 
   if (pacienteCreado) {
