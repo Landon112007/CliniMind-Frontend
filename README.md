@@ -94,24 +94,40 @@ debe estar publicada en Git y contener el `Dockerfile` y el `.dockerignore`.
 
 | Campo en Dokploy | Valor |
 | --- | --- |
-| Branch | `Creacion-de-frontend` si publicas esta rama |
+| Branch | `main` |
 | Build Path | `/` |
 | Build Type | `Dockerfile` |
 | Dockerfile Path | `Dockerfile` |
 | Docker Context Path | `.` |
 | Docker Build Stage | Dejar vacío para usar la última etapa |
 | Domains → Container Port | `3000` |
+| Environment | `CLINIMIND_BACKEND_URL=http://<servicio-backend>:3001` |
 
 Guarda la configuración y pulsa **Deploy**. En **Domains**, vincula el dominio
-al puerto interno `3000`. La maqueta actual arranca sin variables de entorno
-adicionales. [Tipo de compilación](https://docs.dokploy.com/docs/core/applications/build-type#dockerfile)
-· [Configuración de dominios](https://docs.dokploy.com/docs/core/domains).
+al puerto interno `3000`.
+
+El navegador solo habla con este servicio: las rutas `/api/sesion`,
+`/api/pacientes` y `/api/historias` son proxies del servidor Next.js, que reenvía
+al backend usando `CLINIMIND_BACKEND_URL` (por defecto `http://127.0.0.1:3001`).
+Por eso, en Dokploy, esa variable debe apuntar al **nombre del servicio del
+backend** en la red interna, no a `localhost`. Es una variable de runtime: no
+requiere reconstruir la imagen.
+
+La sesión se guarda en una cookie `clinimind_sesion` (httpOnly), así que el
+navegador nunca necesita la URL del backend ni `NEXT_PUBLIC_API_URL`.
+
+El backend (`CliniMind-Backend`) se despliega como un servicio aparte en el puerto
+`3001`. Los pasos completos están en
+[`db/README.md`](https://github.com/Landon112007/CliniMind-Backend/blob/main/db/README.md)
+y
+[`docs/DESPLIEGUE_DOKPLOY.md`](https://github.com/Landon112007/CliniMind-Backend/blob/main/docs/DESPLIEGUE_DOKPLOY.md).
 
 Puedes probar la misma imagen en local con Docker.
 
 ```sh
 docker build -t clinimind-frontend .
-docker run --rm -p 127.0.0.1:3000:3000 clinimind-frontend
+docker run --rm -p 127.0.0.1:3000:3000 \
+  -e CLINIMIND_BACKEND_URL=http://host.docker.internal:3001 clinimind-frontend
 ```
 
 ## Deploy on Vercel
